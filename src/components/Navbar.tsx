@@ -13,11 +13,14 @@ function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className="sticky top-0 z-50 -mb-[61px] w-full border-b border-white/10 bg-transparent backdrop-blur-[4px]"
+      className="sticky top-0 z-50 -mb-[61px] w-full border-b border-white/10 bg-transparent font-display tracking-[0.08em] backdrop-blur-[4px]"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
-        <a href="#home" className="text-xl font-bold tracking-tight">
+        <a
+          href="#home"
+          className="text-xl tracking-[0.1em] transition-colors duration-200 hover:text-accent focus-visible:text-accent"
+        >
           FK ADAMS<span className="text-accent"></span>
         </a>
 
@@ -27,7 +30,7 @@ function Navbar() {
             <a
               key={link.label}
               href={link.href}
-              className="text-sm text-text/90 transition-colors hover:text-accent"
+              className="text-sm text-text transition-colors duration-200 hover:text-accent focus-visible:text-accent"
             >
               {link.label}
             </a>
@@ -59,7 +62,7 @@ function Navbar() {
               key={link.label}
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
-              className="text-sm text-text/90 transition-colors hover:text-accent"
+              className="text-sm text-text transition-colors duration-200 hover:text-accent focus-visible:text-accent"
             >
               {link.label}
             </a>

@@ -1,24 +1,82 @@
+
 @import "tailwindcss";
 
-:root {
-  --bg: #102A2A;
-  --accent: #C4B5FD;
-  --surface: #1E4141;
-  --text: #F5F3FF;
-  --muted: #A3B8B8;
-  --gradient: linear-gradient(135deg, #C4B5FD, #67E8F9);
+/* Geist Sans — Headings and display */
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-/* Expose our variables to Tailwind utilities */
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/Geist-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Geist Mono — Body and interface text */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Colour palette */
+:root {
+  --bg: #000000;
+  --accent: #D6B875;
+  --surface: #171717;
+  --text: #F5F1E8;
+  --muted: #A49D90;
+  --bronze: #3A3021;
+  --gradient: linear-gradient(135deg, #D6B875, #F5F1E8);
+}
+
+/* Tailwind theme */
 @theme inline {
   --color-background: var(--bg);
   --color-accent: var(--accent);
   --color-surface: var(--surface);
   --color-text: var(--text);
   --color-muted: var(--muted);
-  --font-sans: "Segoe UI", sans-serif;
+  --color-bronze: var(--bronze);
+
+  --font-sans: "Geist Sans", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  --font-display: "Geist Sans", sans-serif;
 }
 
+/* Global styles */
 * {
   box-sizing: border-box;
 }
@@ -32,7 +90,7 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", sans-serif;
+  font-family: "Geist Mono", monospace;
   line-height: 1.6;
 }
 
@@ -50,4 +108,75 @@ a {
 ::selection {
   background: var(--accent);
   color: var(--bg);
+}
+
+
+/* Navbar hover fix */
+nav a:hover {
+  color: var(--accent);
+}
+
+nav a:focus-visible {
+  color: var(--accent);
+}
+
+/* Navbar hover fix */
+nav a:hover {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+nav a:focus-visible {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Back to top hover fix */
+footer a:hover {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+footer a:focus-visible {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Custom scrollbar — Black & Gold */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5CC94;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

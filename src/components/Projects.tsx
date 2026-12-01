@@ -1,3 +1,4 @@
+
 const projects = [
   {
     title: "Student Management Dashboard",
@@ -35,7 +36,7 @@ function Projects() {
             Selected work
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">
+          <h2 className="font-sans text-3xl font-bold md:text-5xl">
             Projects I've built.
           </h2>
 
@@ -50,7 +51,7 @@ function Projects() {
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors hover:border-accent/40"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_8px_30px_rgba(214,184,117,0.08)]"
             >
               {/* Project screenshot */}
               <div className="overflow-hidden bg-background">
@@ -58,14 +59,16 @@ function Projects() {
                   src={project.image}
                   alt={`${project.title} project preview`}
                   loading="lazy"
-                  className="aspect-video w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-video w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
               {/* Project content */}
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 {/* Project title */}
-                <h3 className="text-xl font-semibold">{project.title}</h3>
+                <h3 className="font-sans text-xl font-semibold">
+                  {project.title}
+                </h3>
 
                 {/* Project description */}
                 <p className="mt-4 leading-relaxed text-muted">
@@ -77,7 +80,7 @@ function Projects() {
                   {project.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted"
+                      className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted transition-colors duration-300 group-hover:border-accent/20"
                     >
                       {technology}
                     </span>
@@ -89,7 +92,7 @@ function Projects() {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto pt-8 inline-flex items-center gap-2 font-medium text-accent transition-transform group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  className="mt-auto pt-8 inline-flex items-center gap-2 font-medium text-accent transition-transform duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                   View on GitHub
                   <span className="sr-only">(opens in a new tab)</span>
@@ -101,7 +104,7 @@ function Projects() {
         </div>
       </div>
     </section>
-  );
+  )
 }
 
-export default Projects;
+export default Projects

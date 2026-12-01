@@ -1,4 +1,3 @@
-
 function Hero() {
   return (
     <section
@@ -28,11 +27,9 @@ function Hero() {
             Frontend Developer
           </p>
 
-          <h1 className="max-w-full text-3xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="font-sans max-w-full text-3xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
             Building the web,
-            <span className="block text-accent">
-              one experience at a time.
-            </span>
+            <span className="block text-accent">one experience at a time.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
@@ -40,7 +37,7 @@ function Hero() {
             with modern frontend technologies.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
+          {/* <div className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
             <a
               href="#projects"
               className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:px-6 sm:text-base"
@@ -54,11 +51,11 @@ function Hero() {
             >
               Get In Touch
             </a>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
-  )
+  );
 }
 
-export default Hero
+export default Hero;
