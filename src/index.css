@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #102A2A;
+  --accent: #C4B5FD;
+  --surface: #1E4141;
+  --text: #F5F3FF;
+  --muted: #A3B8B8;
+  --gradient: linear-gradient(135deg, #C4B5FD, #67E8F9);
+}
+
+/* Expose our variables to Tailwind utilities */
+@theme inline {
+  --color-background: var(--bg);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --font-sans: "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
